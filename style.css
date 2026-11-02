@@ -1,0 +1,275 @@
+/* ==========================================
+   藤井風全頁式深度沉浸風格樣式表
+   ========================================== */
+
+:root {
+    --bg-color: #121212;
+    --card-bg: rgba(28, 28, 28, 0.8);
+    --text-color: #dcdcdc;
+    --heading-color: #f7f3ed;
+    --accent-color: #c2b29b;
+    --accent-hover: #e3d5c2;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Noto Serif TC', serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    background-image: 
+        radial-gradient(circle at 10% 15%, rgba(194, 178, 155, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, rgba(70, 60, 50, 0.12) 0%, transparent 45%);
+}
+
+/* 滑鼠跟隨微光特效 */
+.cursor-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(194, 178, 155, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+    z-index: 1;
+}
+
+/* 全頁式容器佈局 */
+.fullscreen-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 40px;
+}
+
+/* 標頭區塊 */
+.hero-header {
+    text-align: center;
+    margin-bottom: 35px;
+    animation: fadeInDown 1s ease forwards;
+}
+
+.interactive-title {
+    font-size: 3.8rem;
+    font-weight: 700;
+    letter-spacing: 6px;
+    color: var(--heading-color);
+    cursor: pointer;
+    transition: all 0.4s ease;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+.interactive-title:hover {
+    color: var(--accent-hover);
+    letter-spacing: 10px;
+    transform: scale(1.02);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--accent-color);
+    font-weight: 300;
+    letter-spacing: 2px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+}
+
+.quote-banner {
+    display: inline-block;
+    background: rgba(194, 178, 155, 0.07);
+    border: 1px dashed rgba(194, 178, 155, 0.3);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+    color: #e5ded4;
+}
+
+/* 照片置中與標題 */
+.photo-container {
+    text-align: center;
+    margin-bottom: 45px;
+    animation: zoomIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.artist-photo {
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+    border: 2px solid var(--border-color);
+    transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.artist-photo:hover {
+    transform: scale(1.04) rotate(0.5deg);
+    box-shadow: 0 20px 50px rgba(194, 178, 155, 0.3);
+    border-color: var(--accent-color);
+}
+
+.photo-caption {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    letter-spacing: 1px;
+}
+
+/* 內容網格排版 */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* 毛玻璃質感卡片 */
+.glass-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.glass-card:nth-child(1) { animation-delay: 0.2s; }
+.glass-card:nth-child(2) { animation-delay: 0.4s; }
+.glass-card:nth-child(3) { animation-delay: 0.6s; }
+.glass-card:nth-child(4) { 
+    animation-delay: 0.8s; 
+    grid-column: 1 / -1; /* 讓第四張卡片橫跨整行 */
+}
+
+.glass-card:hover {
+    transform: translateY(-8px);
+    background: rgba(35, 35, 35, 0.9);
+    border-color: rgba(194, 178, 155, 0.35);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* 標題與內文 */
+h2 {
+    font-size: 1.3rem;
+    letter-spacing: 1.5px;
+    color: var(--heading-color);
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+}
+
+p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: #cccccc;
+    text-align: justify;
+    margin-bottom: 12px;
+}
+
+/* 清單樣式 */
+.features-list, .works-list {
+    list-style: none;
+}
+
+.features-list li, .works-list li {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255,255,255,0.04);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.features-list li strong, .works-list li strong {
+    color: var(--heading-color);
+}
+
+.features-list li:hover, .works-list li:hover {
+    background: rgba(194, 178, 155, 0.08);
+    transform: translateX(6px);
+    border-color: var(--accent-color);
+}
+
+/* 互動按鈕與祝福語區塊 */
+.interactive-button-container {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.kaze-btn {
+    background: var(--accent-color);
+    color: #121212;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+}
+
+.kaze-btn:hover {
+    background: var(--accent-hover);
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(194, 178, 155, 0.4);
+}
+
+.blessing-output {
+    font-size: 0.95rem;
+    color: var(--accent-color);
+    font-style: italic;
+}
+
+/* 頁尾 */
+.fullscreen-footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #777777;
+    border-top: 1px solid var(--border-color);
+    padding-top: 20px;
+}
+
+/* 動畫關鍵影格 */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+    .fullscreen-container {
+        padding: 30px 15px;
+    }
+    .interactive-title {
+        font-size: 2.6rem;
+        letter-spacing: 3px;
+    }
+}

@@ -1,0 +1,59 @@
+// ==========================================
+// 藤井風全頁式深度互動 Script
+// ===========================================
+
+document.addEventListener('DOMContentLoaded', () => {
+    // 1. 滑鼠跟隨光暈特效
+    const cursorGlow = document.querySelector('.cursor-glow');
+    
+    window.addEventListener('mousemove', (e) => {
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+    });
+
+    // 2. 點擊大標題彈出趣味提示
+    const mainTitle = document.querySelector('.interactive-title');
+    if (mainTitle) {
+        mainTitle.addEventListener('click', () => {
+            alert('🌿 「何なんw」— 隨時隨地，保持內心的自由與平和！✨');
+        });
+    }
+
+    // 3. 點擊特色或代表作清單時產生彈跳與微光反應
+    const listItems = document.querySelectorAll('.features-list li, .works-list li');
+    listItems.forEach(item => {
+        item.addEventListener('click', () => {
+            item.style.transform = 'scale(1.03) translateX(8px)';
+            item.style.backgroundColor = 'rgba(194, 178, 155, 0.15)';
+            setTimeout(() => {
+                item.style.transform = 'translateX(0)';
+                item.style.backgroundColor = 'rgba(255, 255, 255, 0.02)';
+            }, 300);
+        });
+    });
+
+    // 4. 隨機靈魂祝福語按鈕互動
+    const blessingBtn = document.getElementById('blessing-btn');
+    const blessingText = document.getElementById('blessing-text');
+
+    const blessings = [
+        "✨ 「放輕鬆，一切都在最好的安排中。」",
+        "🌿 「去愛自己，就像藤井風愛著音樂一樣純粹。」",
+        "💛 「今天也要記得喝水，保持內心的柔軟與強大。」",
+        "🎶 「讓音樂帶你走進沒有焦慮的自由國度～」",
+        "🌸 「大丈夫、全部うまくいく（沒關係的，一定會順利的）！」"
+    ];
+
+    if (blessingBtn && blessingText) {
+        blessingBtn.addEventListener('click', () => {
+            const randomIndex = Math.floor(Math.random() * blessings.length);
+            blessingText.style.opacity = 0;
+            setTimeout(() => {
+                blessingText.textContent = blessings[randomIndex];
+                blessingText.style.opacity = 1;
+            }, 200);
+        });
+    }
+
+    console.log('✨ 深度沉浸版與豐富互動特效載入完成！');
+});
